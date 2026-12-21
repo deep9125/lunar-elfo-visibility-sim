@@ -131,7 +131,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--roll",
         type=float,
         default=None,
-        help="Global gimbal roll override in degrees [-45, 45].",
+        help="Global gimbal roll override in degrees [-30, 30].",
     )
     parser.add_argument(
         "--focus-sat",

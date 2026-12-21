@@ -15,8 +15,8 @@ VALID_POINTING_MODES: tuple[PointingMode, ...] = ("along_track", "nadir", "cross
 
 PITCH_MIN_DEG: float = -90.0
 PITCH_MAX_DEG: float = 90.0
-ROLL_MIN_DEG: float = -45.0
-ROLL_MAX_DEG: float = 45.0
+ROLL_MIN_DEG: float = -30.0
+ROLL_MAX_DEG: float = 30.0
 
 
 @dataclass(frozen=True)
@@ -59,7 +59,7 @@ class SimulationConfig:
     # Celestial & visibility parameters
     moon_radius_km: float = R_M
     mu_moon_km3_s2: float = MU_MOON
-    r_max_km: float = 25000.0
+    r_max_km: float = 60000.0
     h_atm_km: float = 0.0  # Lunar atmosphere / terrain clearance buffer [km]
     elevation_mask_deg: float = 0.0  # Optional grazing elevation mask [deg]
 
@@ -75,7 +75,7 @@ class SimulationConfig:
     inter_plane_phase_offset_deg: float | None = ELFO_PRESET.inter_plane_phase_offset_deg
 
     # Gimbal configuration
-    pointing_mode: PointingMode = "along_track"
+    pointing_mode: PointingMode = "nadir"
     default_pitch_deg: float = 0.0
     default_roll_deg: float = 0.0
     theta_max_deg: float = 60.0
@@ -85,8 +85,8 @@ class SimulationConfig:
     roll_max_deg: float = ROLL_MAX_DEG
 
     # Time stepping & visualization
-    dt_sec: float = 60.0
-    total_steps: int = 120
+    dt_sec: float = 3.0
+    total_steps: int = 8400
     focus_sat: int = 0
 
     def effective_clearance_radius_km(self) -> float:
